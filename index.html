@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kieran Velasquez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    ::selection { background: #e8e5e0; }
+    body {
+      font-family: 'Source Serif 4', 'Georgia', serif;
+      background: #faf9f7;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: #1a1a1a;
+      text-decoration: underline;
+      text-decoration-color: #c8c4be;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+    a:hover { text-decoration-color: #1a1a1a; }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+    header { margin-bottom: 72px; }
+    h1 {
+      font-family: 'Libre Baskerville', 'Georgia', serif;
+      font-size: 32px;
+      font-weight: 400;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+    .tagline {
+      font-size: 17px;
+      color: #3a3632;
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .bio {
+      font-size: 15px;
+      color: #6a6560;
+      line-height: 1.65;
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+    .links {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .links a { color: #8a8580; }
+    .links a:hover { color: #1a1a1a; }
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 400;
+      color: #8a8580;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 28px;
+    }
+    .experience { margin-bottom: 72px; }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: baseline;
+    }
+    .exp-year {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: #8a8580;
+      white-space: nowrap;
+    }
+    .exp-company { font-size: 15px; color: #1a1a1a; }
+    .exp-role { font-size: 15px; color: #8a8580; }
+    .projects .section-label { margin-bottom: 40px; }
+    .project {
+      padding-bottom: 48px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid #e8e5e0;
+    }
+    .project:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+    .project-header { cursor: pointer; }
+    .project-title {
+      font-family: 'Libre Baskerville', 'Georgia', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .project-title .arrow {
+      display: inline-block;
+      margin-left: 12px;
+      font-size: 14px;
+      color: #8a8580;
+      transition: transform 0.2s ease;
+    }
+    .project.open .project-title .arrow { transform: rotate(90deg); }
+    .project-context {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: #8a8580;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+    .project-summary {
+      font-size: 16px;
+      color: #3a3632;
+      line-height: 1.65;
+      max-width: 640px;
+    }
+    .project-details {
+      display: none;
+      margin-top: 28px;
+    }
+    .project.open .project-details { display: block; }
+    .project-details p {
+      font-size: 15px;
+      color: #4a4640;
+      line-height: 1.7;
+      max-width: 640px;
+      margin-bottom: 16px;
+    }
+    .project-links {
+      display: flex;
+      gap: 20px;
+      margin-top: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .project-links a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: #8a8580;
+    }
+    .project-images {
+      margin-top: 24px;
+      display: grid;
+      gap: 12px;
+      max-width: 680px;
+    }
+    .project-images.grid-2 { grid-template-columns: 1fr 1fr; }
+    .project-images.grid-1 { grid-template-columns: 1fr; }
+    .project-images img { width: 100%; height: auto; display: block; }
+    .project-images.grid-2 img { aspect-ratio: 4/3; object-fit: cover; }
+    .img-caption {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #b0aaa4;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .video-embed {
+      margin-top: 24px;
+      max-width: 680px;
+    }
+    .video-embed iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .video-embed .img-caption {
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 48px 20px 80px; }
+      h1 { font-size: 26px; }
+      .exp-row { grid-template-columns: 1fr; gap: 4px; }
+      .project-images.grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Kieran Velasquez</h1>
+      <p class="tagline">I'm a mechanical engineer currently living and working in Berlin. I'm fascinated by manufacturing, infrastructure, urban planning, and in general, the built world.</p>
+      <div class="links">
+        <a href="mailto:ktv12113@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/kieran-velasquez" target="_blank">LinkedIn</a>
+        <a href="https://substack.com/@kieranvelasquez" target="_blank">Substack</a>
+        <a href="https://www.notion.so/On-Art-2dfc311a17fc80fa8c7ed7ba6c31e81f" target="_blank">Art</a>
+        <a href="documents/Resume.pdf" target="_blank">Resume</a>
+      </div>
+    </header>
+
+    <section class="experience">
+      <h2 class="section-label">Experience</h2>
+      <div class="exp-row">
+        <span class="exp-year">2026</span>
+        <div><span class="exp-company"><a href="https://www.project-a.vc/" target="_blank">Project A</a></span><span class="exp-role"> — Investment Associate</span></div>
+      </div>
+      <div class="exp-row">
+        <span class="exp-year">2025</span>
+        <div><span class="exp-company"><a href="https://amidonheavyindustries.com/" target="_blank">Standard Subsea</a></span><span class="exp-role"> — Design and Test Engineer</span></div>
+      </div>
+      <div class="exp-row">
+        <span class="exp-year">2024</span>
+        <div><span class="exp-company"><a href="http://www.ey.com/parthenon" target="_blank">EY-Parthenon</a></span><span class="exp-role"> — Associate Consultant, Supply Chain & Manufacturing</span></div>
+      </div>
+      <div class="exp-row">
+        <span class="exp-year">2023</span>
+        <div><span class="exp-company"><a href="https://www.dow.com/en-us.html" target="_blank">Dow</a></span><span class="exp-role"> — Maintenance and Reliability Engineer</span></div>
+      </div>
+      <div class="exp-row">
+        <span class="exp-year">2022</span>
+        <div><span class="exp-company"><a href="https://www.ppg.com/en-US/aerospace" target="_blank">PPG Aerospace</a></span><span class="exp-role"> — Manufacturing Process Engineer</span></div>
+      </div>
+    </section>
+
+    <section class="projects">
+      <h2 class="section-label">Projects</h2>
+
+      <!-- UUV -->
+      <div class="project" id="project-uuv">
+        <div class="project-header" onclick="toggleProject('project-uuv')">
+          <h3 class="project-title">UUV Propulsion & Test Systems <span class="arrow">→</span></h3>
+          <p class="project-context">Summer 2025</p>
+          <p class="project-summary">Designed the propulsion system and test infrastructure for an unmanned underwater vehicle from first principles.</p>
+        </div>
+        <div class="project-details">
+          <p>Built a parametric propeller design tool in MATLAB and Excel that let us iterate across 5 propeller variants, evaluating thrust coefficients, torque, and efficiency against motor constraints. The final design hit 70% propulsive efficiency.</p>
+          <p>Designed a full-stack hardware test stand using S-type load cells for thrust measurement, current sensors, HX711 amplifiers, Arduino UNO R4 as DAQ, and all electronic integrations. Total BOM under $150.</p>
+          <p>Created a pressure-vessel analysis tool that iteratively sized hull and electronics housings, cutting BOM cost by 25%.</p>
+          <p>Led all ocean test operations (e.g. buoyancy, sensor health, propulsion) reducing design-test loops from 3 weeks to 5 days.</p>
+          <p>Built end-to-end prototypes: soldering PCBs, 3D printing FDM parts, integrating wire harnesses.</p>
+          <div class="project-links">
+            <a href="documents/Propeller_Design_Workbook.xlsx">Propeller Design Workbook →</a>
+            <a href="documents/Test_Stand_Electronic_Design_Workbook.xlsx">Test Stand Workbook →</a>
+          </div>
+          <div class="project-images grid-2">
+            <div>
+              <img src="images/propeller-cad.jpg" alt="Propeller design workbook and SolidWorks CAD">
+              <p class="img-caption">Parametric design workbook alongside SolidWorks model</p>
+            </div>
+            <div>
+              <img src="images/electronics-schematic-clean.jpg" alt="Test stand electronics schematic">
+              <p class="img-caption">Full electronics schematic — battery, ESC, Arduino DAQ, load cells</p>
+            </div>
+            <div>
+              <img src="images/manufactured-propeller.jpg" alt="3D printed propeller">
+              <p class="img-caption">Manufactured propeller (MJF Nylon 12)</p>
+            </div>
+            <div>
+              <img src="images/hull-calcs.jpg" alt="3D printed hull with buoyancy calculations">
+              <p class="img-caption">3D printed hull section with hand-calculated buoyancy analysis</p>
+            </div>
+            <div>
+              <img src="images/uuv-workshop.jpg" alt="UUV during integration">
+              <p class="img-caption">UUV during integration — PCBs, wire harnesses, pressure vessel</p>
+            </div>
+            <div>
+              <img src="images/dock-test.jpg" alt="Preparing for tests at the marina">
+              <p class="img-caption">Preparing for tests at the marina</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ballista -->
+      <div class="project" id="project-ballista">
+        <div class="project-header" onclick="toggleProject('project-ballista')">
+          <h3 class="project-title">Ballista Projectile Launcher <span class="arrow">→</span></h3>
+          <p class="project-context">Spring 2024</p>
+          <p class="project-summary">Designed, manufactured, and tested a Roman-style ballista that launched cornhole bags with 100% accuracy. Won the Da Vinci Award for Best Mechanical Design.</p>
+        </div>
+        <div class="project-details">
+          <p>Part of a 5-person team through concept selection, kinematic/dynamic analysis, FEA, fabrication, and testing under a $100 budget and 2-minute operation constraint.</p>
+          <p>The design used aluminum V-slot rail as the main track, a 3D-printed PLA bag carrier for low-friction release, and elastic bands for stored energy.</p>
+          <p>Incorporated a 4-bar linkage trigger mechanism. Ran full kinematic analysis in MATLAB to optimize the vertical displacement of the release point. Dynamic analysis confirmed all internal forces stayed well within the steel bolt's capacity.</p>
+          <p>The bumper plate broke during competition from repeated impacts. In retrospect, replacing hot glue with a rubber energy absorber would have solved this. The trigger also required two people to operate; relocating it to function as a cart brake would have simplified the loading process.</p>
+          <p>Total cost: $93.76. Manufactured using CNC milling, drill press, and 3D printing in the university machine shop.</p>
+          <div class="project-links">
+            <a href="documents/ME_470_final_project_report.pdf">Full Report →</a>
+          </div>
+          <div class="project-images grid-2">
+            <div>
+              <img src="images/ballista-cad.jpg" alt="Ballista CAD rendering">
+              <p class="img-caption">Final assembly — Fusion 360</p>
+            </div>
+            <div>
+              <img src="images/davinci-award.jpg" alt="Da Vinci Award for Best Mechanical Design">
+              <p class="img-caption">Da Vinci Award — Best Mechanical Design, Spring 2024</p>
+            </div>
+          </div>
+          <div class="video-embed">
+            <iframe src="https://drive.google.com/file/d/19pYoSjvt03KRDNIjdIn6-O3sud8_rqt4/preview" allow="autoplay"></iframe>
+            <p class="img-caption">Competition day demo</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gesture Recognition -->
+      <div class="project" id="project-gesture">
+        <div class="project-header" onclick="toggleProject('project-gesture')">
+          <h3 class="project-title">Gesture Recognition for Unmanned Ground Vehicle <span class="arrow">→</span></h3>
+          <p class="project-context">Fall 2024</p>
+          <p class="project-summary">Built a ROS-based hand gesture recognition system that translates hand signals into movement commands for a ground vehicle robot.</p>
+        </div>
+        <div class="project-details">
+          <p>Designed a multi-node ROS architecture: Camera Node captures and publishes frames, Gesture Recognition Node uses MediaPipe + OpenCV to classify hand poses (stop, forward, backward), and Control Node translates gestures into Twist velocity commands.</p>
+          <p>The gesture detection logic counts extended fingers by comparing fingertip Y-coordinates against PIP joint positions. Simple but robust enough for real-time control at 30Hz.</p>
+          <p>Set up SSH remote connectivity between the operating computer and the LIMO robot, with a setup script that configures ROS environment variables and tests the connection.</p>
+          <p>Improved upon the project in a later iteration, integrating shoulder movement and facial recognition for advanced movements.</p>
+          <div class="project-links">
+            <a href="documents/ME_490_Final_Project_Report_docx.pdf">Full Report →</a>
+          </div>
+          <div class="project-images grid-2">
+            <div>
+              <img src="images/gesture-desktop.jpg" alt="ROS gesture recognition system running">
+              <p class="img-caption">Live gesture recognition — code, ROS terminal, camera feeds</p>
+            </div>
+            <div>
+              <img src="images/mediapipe-pose.jpg" alt="MediaPipe pose tracking">
+              <p class="img-caption">MediaPipe hand and pose tracking</p>
+            </div>
+          </div>
+          <div class="video-embed">
+            <iframe src="https://drive.google.com/file/d/1G-Ew3FEHLRaXhmAuKX19mG8RP9zeLj2T/preview" allow="autoplay"></iframe>
+            <p class="img-caption">Demo — hand gesture control</p>
+          </div>
+          <div class="video-embed">
+            <iframe src="https://drive.google.com/file/d/1IdWK9AULbmE7jdCBXYMg98GImkbsONL1/preview" allow="autoplay"></iframe>
+            <p class="img-caption">Demo — advanced movements</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <script>
+    function toggleProject(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
